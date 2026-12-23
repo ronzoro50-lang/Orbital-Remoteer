@@ -1,4 +1,6 @@
+
 name: Build Orbital Remote
+
 on:
   push:
     branches: [main]
@@ -7,18 +9,30 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
-      - run: unzip orbital-remote-github.zip
-      - run: gradle -p orbital-remote build --no-daemon
-      - uses: actions/upload-artifact@v4
+
+      - name: Extract project
+        run: unzip -q orbital-remote-v06-github.zip
+
+      - name: Build mod
+        run: gradle -p orbital-remote build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
         with:
           name: orbital-remote-jar
           path: orbital-remote/build/libs/*.jar
