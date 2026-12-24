@@ -1,4 +1,4 @@
-name: Build Long Tools
+name: Build Infinite Slot
 
 on:
   push:
@@ -25,14 +25,14 @@ jobs:
           gradle-version: '8.14.3'
 
       - name: Extract project
-        run: unzip -q -o long-tools-github.zip
+        run: unzip -q -o infinite-slot-github.zip
 
       - name: Build mod
-        run: gradle -p long-tools build --no-daemon
+        run: gradle -p infinite-slot build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: long-tools-jar
-          path: long-tools/build/libs/*.jar
+          name: infinite-slot-jar
+          path: infinite-slot/build/libs/*.jar
           if-no-files-found: error
